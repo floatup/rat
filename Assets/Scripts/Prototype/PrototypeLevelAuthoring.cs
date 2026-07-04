@@ -26,6 +26,11 @@ namespace RatGame.Prototype
 
         private void OnValidate()
         {
+            if (!Application.isPlaying)
+            {
+                gameObject.tag = "EditorOnly";
+            }
+
             LevelNumber = Mathf.Clamp(LevelNumber, 1, PrototypeLevelSettings.LevelCount);
             TimeLimit = Mathf.Max(0.1f, TimeLimit);
             UpgradeTerrainLayout();

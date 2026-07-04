@@ -18,6 +18,12 @@ namespace RatGame.Prototype
 
         private void OnValidate()
         {
+#if UNITY_EDITOR
+            if (UnityEditor.BuildPipeline.isBuildingPlayer)
+            {
+                return;
+            }
+#endif
             Configure();
         }
 

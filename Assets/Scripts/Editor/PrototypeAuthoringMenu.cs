@@ -43,10 +43,12 @@ namespace RatGame.Editor
             var existing = PrototypeLevelAuthoring.FindForLevel(level);
             if (existing != null)
             {
+                existing.gameObject.tag = "EditorOnly";
                 return existing;
             }
 
             var root = new GameObject($"Editable Level {level}");
+            root.tag = "EditorOnly";
             Undo.RegisterCreatedObjectUndo(root, $"Create Editable Level {level}");
 
             var authoring = root.AddComponent<PrototypeLevelAuthoring>();

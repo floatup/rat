@@ -13,6 +13,12 @@ namespace RatGame.Prototype
                 return;
             }
 
+            if (level == 1)
+            {
+                PrototypeFirstLevelBuilder.Build();
+                return;
+            }
+
             if (level == 2)
             {
                 PrototypeSecondLevelBuilder.Build();
